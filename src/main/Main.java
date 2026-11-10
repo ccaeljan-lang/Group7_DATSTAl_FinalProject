@@ -40,8 +40,6 @@ public class Main {
         graph.displayGraph();
     }
 
-    // KAY ANGELO TONG PART NA TOH CINOMMENT KO LANG MUNA
-    /**
     Queue queue = new Queue();
 
     void bfs(String startNode) {
@@ -72,5 +70,6 @@ public class Main {
             }
         }
         System.out.println();
-    } **/
+    }
 }
+
