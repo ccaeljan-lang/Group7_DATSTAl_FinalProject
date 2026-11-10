@@ -72,7 +72,7 @@ public class Main {
             return;
         }
 
-        String[] sorted = PlaceTools.sortAtoZ(places);
+        String[] sorted = SortAndSearch.sortAtoZ(places);
         System.out.println("Places (A-Z):");
         for (int i = 0; i < sorted.length; i++) {
             System.out.println((i + 1) + ". " + sorted[i]);
@@ -88,7 +88,7 @@ public class Main {
 
         System.out.print("Start place: ");
         String startInput = scanner.nextLine();
-        int startIdx = PlaceTools.linearSearch(places, startInput);
+        int startIdx = SortAndSearch.linearSearch(places, startInput);
         if (startIdx == -1) {
             System.out.println("Place not found: \"" + startInput.trim() + "\". Use option 2 to see valid places.");
             return;
@@ -96,7 +96,7 @@ public class Main {
 
         System.out.print("Destination place: ");
         String endInput = scanner.nextLine();
-        int endIdx = PlaceTools.linearSearch(places, endInput);
+        int endIdx = SortAndSearch.linearSearch(places, endInput);
         if (endIdx == -1) {
             System.out.println("Place not found: \"" + endInput.trim() + "\". Use option 2 to see valid places.");
             return;
@@ -150,11 +150,11 @@ public class Main {
             }
 
             br.close();
-        } catch (IOException e) {
-            System.out.println("Error reading CSV File.");
-            return false;
         } catch (FileNotFoundException e) {
             System.out.println("Error: map file not found (" + path + ").");
+            return false;
+        } catch (IOException e) {
+            System.out.println("Error reading CSV File.");
             return false;
         }
 
@@ -164,10 +164,10 @@ public class Main {
         return true;
     }
 
-
+    // BFS ALGORITHM
     void bfs(String startNode) {
         Set<String> visited = new HashSet<>();
-        Queue<String> queue = new java.util.LinkedList<>();
+        java.util.Queue<String> queue = new java.util.LinkedList<>();
 
         visited.add(startNode);
         queue.add(startNode);
