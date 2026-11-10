@@ -1,7 +1,6 @@
 package main;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
@@ -27,8 +26,8 @@ public class Main {
             System.out.println("3. Find a path between 2 places");
             System.out.println("4. Quit");
             System.out.print("Enter choice: ");
-
             String choice = scanner.nextLine().trim();
+            System.out.println();
 
             switch (choice) {
                 case "1":
@@ -81,6 +80,8 @@ public class Main {
 
     // CASE 3: FIND PATH (BETWEEN 2 PLACES)
     void menuFindPath() {
+        scanner.nextLine();
+
         if (!loaded) {
             System.out.println("No map loaded yet. Choose 1 first.");
             return;
@@ -126,10 +127,6 @@ public class Main {
             String line;
 
             while ((line = br.readLine()) != null) {
-                if (line.trim().isEmpty()) {
-                    continue; // Skip blank lines
-                }
-
                 // Split CSV file per comma
                 String[] vertices = line.split(",");
                 if (vertices.length < 2) {
@@ -142,17 +139,13 @@ public class Main {
                 String vertex2 = vertices[1].trim();
 
                 // Creates undirected edges
-                graph.addEdge(vertex1, vertex2);
+                newGraph.addEdge(vertex1, vertex2);
 
                 // Remember each place
                 if (!newPlaces.contains(vertex1)) newPlaces.appendNode(vertex1);
                 if (!newPlaces.contains(vertex2)) newPlaces.appendNode(vertex2);
             }
-
             br.close();
-        } catch (FileNotFoundException e) {
-            System.out.println("Error: map file not found (" + path + ").");
-            return false;
         } catch (IOException e) {
             System.out.println("Error reading CSV File.");
             return false;
@@ -161,6 +154,7 @@ public class Main {
         graph = newGraph;
         places = newPlaces;
         loaded = true;
+
         return true;
     }
 
