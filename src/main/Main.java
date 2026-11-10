@@ -49,6 +49,20 @@ public class Main {
         }
     }
 
+    // CASE 1: LOAD MAP FILE
+    void menuLoad() {
+        System.out.print("Map file path (press Enter for " + DEFAULT_MAP + "): ");
+        String path = scanner.nextLine().trim();
+        if (path.isEmpty()) {
+            path = DEFAULT_MAP;
+        }
+
+        if (loadMap(path)) {
+            System.out.println("Map loaded: " + places.count() + " places.");
+            // Prints the graph to check it is correct
+            graph.displayGraph();
+        }
+    }
     // File read
         try {
             BufferedReader br = new BufferedReader(
