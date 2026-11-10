@@ -4,7 +4,6 @@ package main;
 import java.util.HashMap;
 
 public class Graph {
-
     HashMap<String, LinkedList> graph = new HashMap<>();
 
     // GRAPH CONSTRUCTOR

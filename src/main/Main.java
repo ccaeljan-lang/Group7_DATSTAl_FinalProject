@@ -9,6 +9,7 @@ public class Main {
     Graph graph = new Graph();
 
     public void main(String[] args) {
+        // File read
         try {
             BufferedReader br = new BufferedReader(
                     new FileReader("src/resources/map.csv"));
@@ -16,11 +17,14 @@ public class Main {
             String line;
 
             while ((line = br.readLine()) != null) {
+                // Split CSV file per comma
                 String[] vertices = line.split(",");
 
+                // Set vertex 1 to source and vertex 2 to destination
                 String vertex1 = vertices[0].trim();
                 String vertex2 = vertices[1].trim();
 
+                // Creates undirected edges
                 graph.addEdge(vertex1, vertex2);
             }
 
@@ -31,6 +35,8 @@ public class Main {
 
         // TINGIN DITO
         // JAMIE ITO YUNG PARA SA DISPLAYING NG GRAPH HEHEHEHEHEHE
+
+        // Displays graph
         graph.displayGraph();
     }
 
