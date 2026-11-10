@@ -1,74 +1,77 @@
 package main;
 
-public class LinkedList {
+import java.util.Objects;
 
-    // NODE CLASS
-    public class Node {
-        Node next;
-        Object data;
+public class LinkedList<T> {
 
-        Node() {
-            next = null;
+    // NODE CLASS (static to avoid holding an implicit reference to the outer list)
+    private static class Node<T> {
+        T data;
+        Node<T> next;
+
+        Node(T data) {
+            this.data = data;
+            this.next = null;
         }
     }
 
-    Node head = null;
+    private Node<T> head = null;
+    private int size = 0;
 
-    // INSERT NODE METHOD
-    public void insertNode(Object data) {
-        Node newHead = new Node();
+    // INSERT NODE AT THE FRONT (O(1))
+    public void insertNode(T data) {
+        Node<T> newNode = new Node<>(data);
+        newNode.next = head;
+        head = newNode;
+        size++;
+    }
 
-        newHead.data = data;
-
-        // Set the new node as the head
+    // APPEND NODE TO THE END (O(n))
+    public void appendNode(T data) {
+        Node<T> newNode = new Node<>(data);
         if (head == null) {
-            newHead.next = null;
+            head = newNode;
         } else {
-            // Link the new node to the previous head
-            newHead.next = head;
+            Node<T> temp = head;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = newNode;
         }
-
-        head = newHead;
+        size++;
     }
 
-    // DELETE NODE METHOD
-    public void deleteNode() {
-
-        // Check if the linked list is empty
+    // DELETE NODE FROM THE HEAD (O(1)) — returns the removed data, or null if empty
+    public T deleteNode() {
         if (head == null) {
-            return;
+            return null;
         }
 
-        // Remove the head if it is the only node
-        if (head.next == null) {
-            head = null;
-            return;
-        }
-
-        // Traverse the list to find the last node
-        Node tail = null;
-        Node temp = head;
-
-        while (temp.next != null) {
-            tail = temp;
-            temp = temp.next;
-        }
-
-        // Disconnect the last node
-        tail.next = null;
+        T removedData = head.data;
+        head = head.next;
+        size--;
+        return removedData;
     }
 
-    // TRAVERSE METHOD
+    // CHECK IF THE LIST IS EMPTY
+    public boolean isEmpty() {
+        return head == null;
+    }
+
+    // PEEK AT THE HEAD DATA WITHOUT REMOVING IT
+    public T peek() {
+        return head == null ? null : head.data;
+    }
+
+    // TRAVERSE METHOD — prints the list contents
     public void traverse() {
-        Node temp = head;
+        Node<T> temp = head;
 
         System.out.print("[");
 
-        // Display each node in the linked list
         while (temp != null) {
             System.out.print(temp.data);
 
-            // Print a comma between nodes
             if (temp.next != null) {
                 System.out.print(", ");
             }
@@ -79,33 +82,35 @@ public class LinkedList {
         System.out.print("]");
     }
 
-    // COUNT METHOD
+    // COUNT / SIZE METHOD
     public int count() {
-        Node temp = head;
-        int size = 0;
-
-        // Count the number of nodes
-        while (temp != null) {
-            size++;
-            temp = temp.next;
-        }
-
         return size;
     }
 
-    // CONTAINS METHOD
-    public boolean contains(Object data) {
-        Node temp = head;
+    // CONTAINS METHOD — null-safe (won't throw NullPointerException)
+    public boolean contains(T data) {
+        Node<T> temp = head;
 
-        // Search for the given data in the linked list
         while (temp != null) {
-            if (temp.data.equals(data)) {
+            if (Objects.equals(temp.data, data)) {
                 return true;
             }
-
             temp = temp.next;
         }
 
         return false;
+    }
+
+    // GET NODE AT INDEX (O(n))
+    public T get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        Node<T> temp = head;
+        for (int i = 0; i < index; i++) {
+            temp = temp.next;
+        }
+        return temp.data;
     }
 }

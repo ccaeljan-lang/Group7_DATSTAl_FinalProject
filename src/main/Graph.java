@@ -1,10 +1,9 @@
-
 package main;
 
 import java.util.HashMap;
 
 public class Graph {
-    HashMap<String, LinkedList> graph = new HashMap<>();
+    HashMap<String, LinkedList<String>> graph = new HashMap<>();
 
     // GRAPH CONSTRUCTOR
     public Graph() {
@@ -15,7 +14,7 @@ public class Graph {
     public void addVertex(String vertex) {
 
         // Add a vertex only if it does not already exist
-        graph.putIfAbsent(vertex, new LinkedList());
+        graph.putIfAbsent(vertex, new LinkedList<>());
     }
 
     // ADD EDGE METHOD
@@ -47,5 +46,10 @@ public class Graph {
 
             System.out.println();
         }
+    }
+
+    // Get the adjacency list for a given vertex
+    public LinkedList<String> getNeighbors(String vertex) {
+        return graph.get(vertex);
     }
 }

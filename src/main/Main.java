@@ -32,15 +32,12 @@ public class Main {
         } catch (IOException e) {
             IO.println("Error reading CSV File.");
         }
-
         // TINGIN DITO
         // JAMIE ITO YUNG PARA SA DISPLAYING NG GRAPH HEHEHEHEHEHE
 
         // Displays graph
         graph.displayGraph();
     }
-
-    Queue queue = new Queue();
 
     void bfs(String startNode) {
         Set<String> visited = new HashSet<>();
@@ -55,10 +52,12 @@ public class Main {
             String curr = queue.poll();
             System.out.print(curr + " ");
 
-            LinkedList<String> neighbors = adjList.get(curr);
+            LinkedList<String> neighbors = graph.getNeighbors(curr);
             if (neighbors != null) {
-
-                List<String> sortedNeighbors = new ArrayList<>(neighbors);
+                List<String> sortedNeighbors = new ArrayList<>();
+                for (int i = 0; i < neighbors.count(); i++) {
+                    sortedNeighbors.add(neighbors.get(i));
+                }
                 Collections.sort(sortedNeighbors);
 
                 for (String neighbor : sortedNeighbors) {
@@ -72,4 +71,3 @@ public class Main {
         System.out.println();
     }
 }
-
