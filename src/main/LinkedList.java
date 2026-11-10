@@ -50,10 +50,19 @@ public class LinkedList {
     public void traverse() {
         Node temp = head;
 
+        System.out.print("[");
+
         while (temp != null) {
-            System.out.println(temp.data);
+            System.out.print(temp.data);
+
+            if (temp.next != null) {
+                System.out.print(", ");
+            }
+
             temp = temp.next;
         }
+
+        System.out.print("]");
     }
 
     public int count() {
