@@ -6,10 +6,50 @@ import java.io.IOException;
 import java.util.*;
 
 public class Main {
+    static final String DEFAULT_MAP = "src/resources/map.csv";
     Graph graph = new Graph();
+    LinkedList<String> places = new LinkedList<>(); // every place name, used for sort + search
+    boolean loaded = false;
+    Scanner scanner = new Scanner(System.in);
 
-    public void main(String[] args) {
-        // File read
+    public static void main(String[] args) { new Main().run(); }
+
+    // MAIN MENU/STARTING MENU
+    void run() {
+        boolean running = true;
+
+        while (running) {
+            System.out.println();
+            System.out.println("===== CAMPUS MAP NAVIGATOR =====");
+            System.out.println("1. Load the map file");
+            System.out.println("2. Show all places (A-Z)");
+            System.out.println("3. Find a path between 2 places");
+            System.out.println("4. Quit");
+            System.out.print("Enter choice: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    menuLoad();
+                    break;
+                case "2":
+                    menuShowPlaces();
+                    break;
+                case "3":
+                    menuFindPath();
+                    break;
+                case "4":
+                    System.out.println("Goodbye!");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter 1, 2, 3 or 4.");
+            }
+        }
+    }
+
+    // File read
         try {
             BufferedReader br = new BufferedReader(
                     new FileReader("src/resources/map.csv"));
