@@ -22,4 +22,12 @@ public class Graph {
             graph.get(vertex2).insertNode(vertex1);
         }
     }
+
+    public void displayGraph() {
+        for (String vertex : graph.keySet()) {
+            System.out.print(vertex + " -> ");
+            graph.get(vertex).traverse();
+            IO.println();
+        }
+    }
 }
