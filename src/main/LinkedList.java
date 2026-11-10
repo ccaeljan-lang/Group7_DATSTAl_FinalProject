@@ -67,4 +67,18 @@ public class LinkedList {
 
         return size;
     }
+
+    public boolean contains(Object data) {
+        Node temp = head;
+
+        while (temp != null) {
+            if (temp.data.equals(data)) {
+                return true;
+            }
+
+            temp = temp.next;
+        }
+
+        return false;
+    }
 }
