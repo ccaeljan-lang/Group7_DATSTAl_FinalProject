@@ -78,6 +78,43 @@ public class Main {
         }
     }
 
+    // CASE 3: FIND PATH (BETWEEN 2 PLACES)
+    void menuFindPath() {
+        if (!loaded) {
+            System.out.println("No map loaded yet. Choose 1 first.");
+            return;
+        }
+
+        System.out.print("Start place: ");
+        String startInput = scanner.nextLine();
+        int startIdx = PlaceTools.linearSearch(places, startInput);
+        if (startIdx == -1) {
+            System.out.println("Place not found: \"" + startInput.trim() + "\". Use option 2 to see valid places.");
+            return;
+        }
+
+        System.out.print("Destination place: ");
+        String endInput = scanner.nextLine();
+        int endIdx = PlaceTools.linearSearch(places, endInput);
+        if (endIdx == -1) {
+            System.out.println("Place not found: \"" + endInput.trim() + "\". Use option 2 to see valid places.");
+            return;
+        }
+
+        // Use the exact spelling stored in the map
+        String start = places.get(startIdx);
+        String end = places.get(endIdx);
+
+        List<String> path = findPath(start, end);
+        if (path == null) {
+            System.out.println("There is no path between " + start + " and " + end + ".");
+            return;
+        }
+
+        System.out.println("Path: " + String.join(" -> ", path));
+        System.out.println("Number of stops: " + (path.size() - 1));
+    }
+
     // File read
         try {
             BufferedReader br = new BufferedReader(
