@@ -63,6 +63,21 @@ public class Main {
             graph.displayGraph();
         }
     }
+
+    // CASE 2: SHOW PLACES (A-Z ORDER)
+    void menuShowPlaces() {
+        if (!loaded) {
+            System.out.println("No map loaded yet. Choose 1 first.");
+            return;
+        }
+
+        String[] sorted = PlaceTools.sortAtoZ(places);
+        System.out.println("Places (A-Z):");
+        for (int i = 0; i < sorted.length; i++) {
+            System.out.println((i + 1) + ". " + sorted[i]);
+        }
+    }
+
     // File read
         try {
             BufferedReader br = new BufferedReader(
