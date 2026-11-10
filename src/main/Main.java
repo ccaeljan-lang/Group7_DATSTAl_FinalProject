@@ -1,6 +1,7 @@
 package main;
 
 import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
@@ -115,16 +116,26 @@ public class Main {
         System.out.println("Number of stops: " + (path.size() - 1));
     }
 
-    // File read
-        try {
-            BufferedReader br = new BufferedReader(
-                    new FileReader("src/resources/map.csv"));
+    // File Read and Mapping
+    boolean loadMap(String path) {
+        Graph graph = new Graph();
+        LinkedList<String> newPlaces = new LinkedList<>();
 
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(path));
             String line;
 
             while ((line = br.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue; // Skip blank lines
+                }
+
                 // Split CSV file per comma
                 String[] vertices = line.split(",");
+                if (vertices.length < 2) {
+                    System.out.println("Skipped bad line: " + line);
+                    continue;
+                }
 
                 // Set vertex 1 to source and vertex 2 to destination
                 String vertex1 = vertices[0].trim();
@@ -132,18 +143,27 @@ public class Main {
 
                 // Creates undirected edges
                 graph.addEdge(vertex1, vertex2);
+
+                // Remember each place
+                if (!newPlaces.contains(vertex1)) newPlaces.appendNode(vertex1);
+                if (!newPlaces.contains(vertex2)) newPlaces.appendNode(vertex2);
             }
 
             br.close();
         } catch (IOException e) {
-            IO.println("Error reading CSV File.");
+            System.out.println("Error reading CSV File.");
+            return false;
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: map file not found (" + path + ").");
+            return false;
         }
-        // TINGIN DITO
-        // JAMIE ITO YUNG PARA SA DISPLAYING NG GRAPH HEHEHEHEHEHE
 
-        // Displays graph
-        graph.displayGraph();
+        graph = newGraph;
+        places = newPlaces;
+        loaded = true;
+        return true;
     }
+
 
     void bfs(String startNode) {
         Set<String> visited = new HashSet<>();
