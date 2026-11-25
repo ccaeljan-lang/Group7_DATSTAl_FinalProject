@@ -80,8 +80,6 @@ public class Main {
 
     // CASE 3: FIND PATH (BETWEEN 2 PLACES)
     void menuFindPath() {
-        scanner.nextLine();
-
         if (!loaded) {
             System.out.println("No map loaded yet. Choose 1 first.");
             return;
