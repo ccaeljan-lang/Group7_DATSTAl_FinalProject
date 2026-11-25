@@ -156,39 +156,7 @@ public class Main {
         return true;
     }
 
-    // BFS ALGORITHM
-    void bfs(String startNode) {
-        Set<String> visited = new HashSet<>();
-        java.util.Queue<String> queue = new java.util.LinkedList<>();
-
-        visited.add(startNode);
-        queue.add(startNode);
-
-        System.out.print("BFS Traversal starting from " + startNode + ": ");
-
-        while (!queue.isEmpty()) {
-            String curr = queue.poll();
-            System.out.print(curr + " ");
-
-            LinkedList<String> neighbors = graph.getNeighbors(curr);
-            if (neighbors != null) {
-                List<String> sortedNeighbors = new ArrayList<>();
-                for (int i = 0; i < neighbors.count(); i++) {
-                    sortedNeighbors.add(neighbors.get(i));
-                }
-                Collections.sort(sortedNeighbors);
-
-                for (String neighbor : sortedNeighbors) {
-                    if (!visited.contains(neighbor)) {
-                        visited.add(neighbor);
-                        queue.add(neighbor);
-                    }
-                }
-            }
-        }
-        System.out.println();
-    }
-
+    // BFS algorithm that makes use of a Queue
     // Rebuilds shortest path. Returns null if no path.
     List<String> findPath(String start, String end) {
         Map<String, String> parent = new HashMap<>();
