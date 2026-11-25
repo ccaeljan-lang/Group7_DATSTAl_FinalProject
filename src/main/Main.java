@@ -22,7 +22,7 @@ public class Main {
             System.out.println();
             System.out.println("===== CAMPUS MAP NAVIGATOR =====");
             System.out.println("1. Load the map file");
-            System.out.println("2. Show all places (A-Z)");
+            System.out.println("2. Show all places in A-to-Z order");
             System.out.println("3. Find a path between 2 places");
             System.out.println("4. Quit");
             System.out.print("Enter choice: ");
