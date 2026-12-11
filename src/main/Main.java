@@ -8,7 +8,8 @@ import java.util.*;
 public class Main {
     static final String DEFAULT_MAP = "src/resources/map.csv";
     Graph graph = new Graph();
-    LinkedList<String> places = new LinkedList<>(); // every place name, used for sort + search
+    // every place name, used for sort + search
+    LinkedList<String> places = new LinkedList<>();
     boolean loaded = false;
     Scanner scanner = new Scanner(System.in);
 
@@ -44,21 +45,24 @@ public class Main {
                     running = false;
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 1, 2, 3 or 4.");
+                    System.out.println("Invalid choice. " +
+                            "Please enter 1, 2, 3 or 4.");
             }
         }
     }
 
     // CASE 1: LOAD MAP FILE
     void menuLoad() {
-        System.out.print("Map file path (press Enter for " + DEFAULT_MAP + "): ");
+        System.out.print("Map file path (press Enter for " +
+                DEFAULT_MAP + "): ");
         String path = scanner.nextLine().trim();
         if (path.isEmpty()) {
             path = DEFAULT_MAP;
         }
 
         if (loadMap(path)) {
-            System.out.println("Map loaded: " + places.count() + " places.");
+            System.out.println("Map loaded: " + places.count() +
+                    " places.");
             // Prints the graph to check it is correct
             graph.displayGraph();
         }
@@ -80,18 +84,17 @@ public class Main {
 
     // CASE 3: FIND PATH (BETWEEN 2 PLACES)
     void menuFindPath() {
-        scanner.nextLine();
-
         if (!loaded) {
             System.out.println("No map loaded yet. Choose 1 first.");
             return;
         }
-
+        
         System.out.print("Start place: ");
         String startInput = scanner.nextLine();
         int startIdx = SortAndSearch.linearSearch(places, startInput);
         if (startIdx == -1) {
-            System.out.println("Place not found: \"" + startInput.trim() + "\". Use option 2 to see valid places.");
+            System.out.println("Place not found: \"" + startInput.trim()
+                    + "\". Use option 2 to see valid places.");
             return;
         }
 
@@ -99,7 +102,8 @@ public class Main {
         String endInput = scanner.nextLine();
         int endIdx = SortAndSearch.linearSearch(places, endInput);
         if (endIdx == -1) {
-            System.out.println("Place not found: \"" + endInput.trim() + "\". Use option 2 to see valid places.");
+            System.out.println("Place not found: \"" + endInput.trim()
+                    + "\". Use option 2 to see valid places.");
             return;
         }
 
@@ -109,7 +113,8 @@ public class Main {
 
         List<String> path = findPath(start, end);
         if (path == null) {
-            System.out.println("There is no path between " + start + " and " + end + ".");
+            System.out.println("There is no path between " + start + " and "
+                    + end + ".");
             return;
         }
 
@@ -142,8 +147,10 @@ public class Main {
                 newGraph.addEdge(vertex1, vertex2);
 
                 // Remember each place
-                if (!newPlaces.contains(vertex1)) newPlaces.appendNode(vertex1);
-                if (!newPlaces.contains(vertex2)) newPlaces.appendNode(vertex2);
+                if (!newPlaces.contains(vertex1))
+                    newPlaces.appendNode(vertex1);
+                if (!newPlaces.contains(vertex2))
+                    newPlaces.appendNode(vertex2);
             }
             br.close();
         } catch (IOException e) {
