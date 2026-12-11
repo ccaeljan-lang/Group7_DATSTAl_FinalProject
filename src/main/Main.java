@@ -24,7 +24,7 @@ public class Main {
             System.out.println();
             System.out.println("===== CAMPUS MAP NAVIGATOR =====");
             System.out.println("1. Load the map file");
-            System.out.println("2. Show all places (A-Z)");
+            System.out.println("2. Show all places in A-to-Z order");
             System.out.println("3. Find a path between 2 places");
             System.out.println("4. Quit");
             System.out.print("Enter choice: ");
@@ -166,39 +166,7 @@ public class Main {
         return true;
     }
 
-    // BFS ALGORITHM
-    void bfs(String startNode) {
-        Set<String> visited = new HashSet<>();
-        java.util.Queue<String> queue = new java.util.LinkedList<>();
-
-        visited.add(startNode);
-        queue.add(startNode);
-
-        System.out.print("BFS Traversal starting from " + startNode + ": ");
-
-        while (!queue.isEmpty()) {
-            String curr = queue.poll();
-            System.out.print(curr + " ");
-
-            LinkedList<String> neighbors = graph.getNeighbors(curr);
-            if (neighbors != null) {
-                List<String> sortedNeighbors = new ArrayList<>();
-                for (int i = 0; i < neighbors.count(); i++) {
-                    sortedNeighbors.add(neighbors.get(i));
-                }
-                Collections.sort(sortedNeighbors);
-
-                for (String neighbor : sortedNeighbors) {
-                    if (!visited.contains(neighbor)) {
-                        visited.add(neighbor);
-                        queue.add(neighbor);
-                    }
-                }
-            }
-        }
-        System.out.println();
-    }
-
+    // BFS algorithm that makes use of a Queue
     // Rebuilds shortest path. Returns null if no path.
     List<String> findPath(String start, String end) {
         Map<String, String> parent = new HashMap<>();
