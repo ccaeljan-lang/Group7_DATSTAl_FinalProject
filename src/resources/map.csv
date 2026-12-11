@@ -1,18 +1,19 @@
-Gate,Admin
-Gate,Parking
-Gate,Cafeteria
-Admin,Library
-Admin,Chapel
-Library,Cafeteria
-Library,Science
-Library,Auditorium
-Cafeteria,Gym
-Cafeteria,Dorm
-Gym,Dorm
-Gym,Clinic
-Science,Engineering
-Science,Auditorium
-Engineering,Auditorium
-Chapel,Auditorium
-Parking,Clinic
-Dorm,Clinic
+Br. Connon Hall,Don Enrique Yuchengco Hall,30
+Don Enrique Yuchengco Hall,St. La Salle Hall,45
+Don Enrique Yuchengco Hall,Henry Sy Sr. Hall,55
+St. La Salle Hall,Henry Sy Sr. Hall,60
+Henry Sy Sr. Hall,Velasco Hall,45
+Henry Sy Sr. Hall,Br. Bloemen Hall,50
+Faculty Center,Br. William Hall,20
+Faculty Center,St. Joseph Hall,25
+Br. William Hall,St. Joseph Hall,25
+Br. William Hall,Mutien Marie Hall,35
+St. Joseph Hall,Br. Bloemen Hall,30
+Br. Bloemen Hall,Miguel Hall,30
+Miguel Hall,Mutien Marie Hall,40
+Miguel Hall,Science and Technology Research Center,55
+Science and Technology Research Center,Enrique M. Razon Sports Center,35
+Enrique M. Razon Sports Center,Br. Andrew Gonzalez Hall,65
+Velasco Hall,Science and Technology Research Center,70
+Velasco Hall,Br. Andrew Gonzalez Hall,80
+Br. Bloemen Hall,Henry Sy Sr. Hall,50
