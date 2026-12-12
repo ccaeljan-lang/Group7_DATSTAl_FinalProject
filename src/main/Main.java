@@ -166,42 +166,50 @@ public class Main {
         return true;
     }
 
-    // BFS algorithm that makes use of a Queue
+
+    // BFS algorithm that makes use of our implemented Queue
     // Rebuilds shortest path. Returns null if no path.
     List<String> findPath(String start, String end) {
         Map<String, String> parent = new HashMap<>();
-        java.util.Queue<String> queue = new java.util.LinkedList<>();
+        Queue queue = new Queue();
 
         parent.put(start, null);
-        queue.add(start);
+        queue.enqueue(start);
 
         while (!queue.isEmpty()) {
-            String curr = queue.poll();
+            String curr = (String) queue.dequeue();
 
             if (curr.equals(end)) {
                 LinkedList<String> reversed = new LinkedList<>();
+
                 for (String at = end; at != null; at = parent.get(at)) {
                     reversed.insertNode(at);
                 }
+
                 List<String> path = new ArrayList<>();
+
                 for (int i = 0; i < reversed.count(); i++) {
                     path.add(reversed.get(i));
                 }
+
                 return path;
             }
 
             LinkedList<String> neighbors = graph.getNeighbors(curr);
+
             if (neighbors != null) {
                 List<String> sortedNeighbors = new ArrayList<>();
+
                 for (int i = 0; i < neighbors.count(); i++) {
                     sortedNeighbors.add(neighbors.get(i));
                 }
+
                 Collections.sort(sortedNeighbors);
 
                 for (String neighbor : sortedNeighbors) {
                     if (!parent.containsKey(neighbor)) {
                         parent.put(neighbor, curr);
-                        queue.add(neighbor);
+                        queue.enqueue(neighbor);
                     }
                 }
             }
