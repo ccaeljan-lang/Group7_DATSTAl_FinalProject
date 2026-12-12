@@ -76,6 +76,7 @@ java -cp out main.Main
 ### Example run screenshots
 
 **Unloaded map**
+<br>
 <img width="703" height="145" alt="image" src="https://github.com/user-attachments/assets/616c66fc-b37f-4478-97dc-3e2fca1a9291" />
 
 
