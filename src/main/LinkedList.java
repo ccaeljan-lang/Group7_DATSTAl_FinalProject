@@ -41,28 +41,6 @@ public class LinkedList<T> {
         size++;
     }
 
-    // DELETE NODE FROM THE HEAD (O(1)) — returns the removed data, or null if empty
-    public T deleteNode() {
-        if (head == null) {
-            return null;
-        }
-
-        T removedData = head.data;
-        head = head.next;
-        size--;
-        return removedData;
-    }
-
-    // CHECK IF THE LIST IS EMPTY
-    public boolean isEmpty() {
-        return head == null;
-    }
-
-    // PEEK AT THE HEAD DATA WITHOUT REMOVING IT
-    public T peek() {
-        return head == null ? null : head.data;
-    }
-
     // TRAVERSE METHOD — prints the list contents
     public void traverse() {
         Node<T> temp = head;
