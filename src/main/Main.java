@@ -198,13 +198,7 @@ public class Main {
             LinkedList<String> neighbors = graph.getNeighbors(curr);
 
             if (neighbors != null) {
-                List<String> sortedNeighbors = new ArrayList<>();
-
-                for (int i = 0; i < neighbors.count(); i++) {
-                    sortedNeighbors.add(neighbors.get(i));
-                }
-
-                Collections.sort(sortedNeighbors);
+                String[] sortedNeighbors = SortAndSearch.sortAtoZ(neighbors);
 
                 for (String neighbor : sortedNeighbors) {
                     if (!parent.containsKey(neighbor)) {
