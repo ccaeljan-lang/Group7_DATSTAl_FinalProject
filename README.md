@@ -27,133 +27,27 @@ Open a terminal in the **project root folder** (the folder that contains `src`).
 
 **Unloaded map**
 
-```
-===== CAMPUS MAP NAVIGATOR =====
-1. Load the map file
-2. Show all places in A-to-Z order
-3. Find a path between 2 places
-4. Quit
-Enter choice: 2
-
-No map loaded yet. Choose 1 first.
-```
 
 **Load map and display adjacency list**
 
-```
-===== CAMPUS MAP NAVIGATOR =====
-1. Load the map file
-2. Show all places in A-to-Z order
-3. Find a path between 2 places
-4. Quit
-Enter choice: 1
-
-Map file path (press Enter for src/resources/map.csv):
-Map loaded: 15 places.
-St. La Salle Hall -> [Henry Sy Sr. Hall, Don Enrique Yuchengco Hall]
-Don Enrique Yuchengco Hall -> [Henry Sy Sr. Hall, St. La Salle Hall, Br. Connon Hall]
-Mutien Marie Hall -> [Miguel Hall, Br. William Hall]
-Science and Technology Research Center -> [Velasco Hall, Enrique M. Razon Sports Center, Miguel Hall]
-Gokongwei Hall -> [Miguel Hall, Br. Andrew Gonzalez Hall, Velasco Hall]
-Miguel Hall -> [Gokongwei Hall, Science and Technology Research Center, Mutien Marie Hall, Br. Bloemen Hall]
-Henry Sy Sr. Hall -> [Br. Bloemen Hall, Velasco Hall, St. La Salle Hall, Don Enrique Yuchengco Hall]
-Velasco Hall -> [Gokongwei Hall, Br. Andrew Gonzalez Hall, Science and Technology Research Center, Henry Sy Sr. Hall]
-Br. Connon Hall -> [Don Enrique Yuchengco Hall]
-St. Joseph Hall -> [Br. Bloemen Hall, Br. William Hall, Faculty Center]
-Br. William Hall -> [Mutien Marie Hall, St. Joseph Hall, Faculty Center]
-Br. Andrew Gonzalez Hall -> [Gokongwei Hall, Velasco Hall, Enrique M. Razon Sports Center]
-Enrique M. Razon Sports Center -> [Br. Andrew Gonzalez Hall, Science and Technology Research Center]
-Br. Bloemen Hall -> [Miguel Hall, St. Joseph Hall, Henry Sy Sr. Hall]
-Faculty Center -> [St. Joseph Hall, Br. William Hall]
-```
 
 **Display locations**
 
-```
-===== CAMPUS MAP NAVIGATOR =====
-1. Load the map file
-2. Show all places in A-to-Z order
-3. Find a path between 2 places
-4. Quit
-Enter choice: 2
-
-Places (A-Z):
-1. Br. Andrew Gonzalez Hall
-2. Br. Bloemen Hall
-3. Br. Connon Hall
-4. Br. William Hall
-5. Don Enrique Yuchengco Hall
-6. Enrique M. Razon Sports Center
-7. Faculty Center
-8. Gokongwei Hall
-9. Henry Sy Sr. Hall
-10. Miguel Hall
-11. Mutien Marie Hall
-12. Science and Technology Research Center
-13. St. Joseph Hall
-14. St. La Salle Hall
-15. Velasco Hall
-```
 
 **Shortest path between 2 included locations**
 
-```
-Enter choice: 3
-
-Start place: Br. Connon Hall
-Destination place: Gokongwei Hall
-Path: Br. Connon Hall -> Don Enrique Yuchengco Hall -> Henry Sy Sr. Hall -> Velasco Hall -> Gokongwei Hall
-Number of stops: 4
-```
-
-```
-Enter choice: 3
-
-Start place: St. La Salle Hall
-Destination place: Gokongwei Hall
-Path: St. La Salle Hall -> Henry Sy Sr. Hall -> Velasco Hall -> Gokongwei Hall
-Number of stops: 3
-```
 
 **Same location**
 
-```
-Enter choice: 3
-
-Start place: Velasco Hall
-Destination place: velasco hall
-Path: Velasco Hall
-Number of stops: 0
-```
 
 **Invalid location**
 
-```
-Enter choice: 3
-
-Start place: Invalid building
-Place not found: "Invalid building". Use option 2 to see valid places.
-```
 
 **Disconnected graph (no path)**
 
-```
-Enter choice: 3
-
-Start place: Research Center
-Destination place: Gate
-There is no path between Research Center and Gate.
-```
-
-Note: an example disconnected graph map was created to demonstrate "no path" (not committed).
 
 **Quit**
 
-```
-Enter choice: 4
-
-Goodbye!
-```
 
 ## 3. Project structure
 
