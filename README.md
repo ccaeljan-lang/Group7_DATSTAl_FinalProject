@@ -1,5 +1,17 @@
 # DLSU-M Campus Map Navigator
 
+**Section:** DATSTAL E41  
+**Group:** 7  
+**De La Salle University - Manila**
+
+### Developers
+
+- CHUANG, James David K.
+- CRISTOBAL, Caeljan D.
+- JAGONAP, Angelo Mikhail M.
+
+---
+
 A Java console program that models a campus as a graph. Places are vertices and walkable connections are edges. It loads the map from a CSV file, lists the places in A-Z order, and finds the path with the fewest stops between two places.
 
 ## 1. Features
@@ -13,15 +25,53 @@ A Java console program that models a campus as a graph. Places are vertices and 
 
 ### Requirements
 
-- Java Development Kit (JDK) 17 or newer (`javac` and `java` must work in your terminal).
+- Java Development Kit (JDK) 17 or newer
+- IntelliJ IDEA (optional)
+- Git (optional)
 
-### Steps to run
+### Download the project
 
-Open a terminal in the **project root folder** (the folder that contains `src`). The program must be run from this folder, because the default map path is `src/resources/map.csv`.
+Clone the repository using Git:
 
-1. Open the project folder.
-2. Make sure `src` is set as the source folder.
-3. Run `main.Main`, with the working directory set to the project root.
+```bash
+git clone https://github.com/ccaeljan-lang/Group7_DATSTAl_FinalProject.git
+cd Group7_DATSTAl_FinalProject
+```
+
+Alternatively, download the repository as a ZIP file through GitHub and extract it.
+
+### Option 1: Run using IntelliJ IDEA
+
+1. Open IntelliJ IDEA.
+2. Open the downloaded project folder.
+
+### Option 2: Compile and run using the terminal
+
+Open a terminal in the project root folder containing `src`.
+
+**macOS / Linux**
+
+```bash
+javac -d out -sourcepath src src/main/Main.java
+java -cp out main.Main
+```
+
+**Windows (Command Prompt)**
+
+```cmd
+javac -d out -sourcepath src src\main\Main.java
+java -cp out main.Main
+```
+
+### Using the program
+
+1. Select option `1` to load the map file.
+2. Press Enter to use the default map or enter a custom CSV file path.
+3. Select option `2` to display all available campus locations.
+4. Select option `3` to find the shortest path between two locations.
+5. Select option `4` to quit the program.
+
+> **Note:** Run the program from the project root folder because the default map is located at `src/resources/map.csv`.
 
 ### Example run screenshots
 
