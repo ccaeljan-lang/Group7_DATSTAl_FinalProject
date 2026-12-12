@@ -26,27 +26,38 @@ Open a terminal in the **project root folder** (the folder that contains `src`).
 ### Example run screenshots
 
 **Unloaded map**
+<img width="703" height="145" alt="image" src="https://github.com/user-attachments/assets/616c66fc-b37f-4478-97dc-3e2fca1a9291" />
 
 
 **Load map and display adjacency list**
+<img width="702" height="417" alt="image" src="https://github.com/user-attachments/assets/b9fa2c89-33b4-443b-8634-5777b220c890" />
 
 
 **Display locations**
+<img width="707" height="392" alt="image" src="https://github.com/user-attachments/assets/03920936-4809-48e1-8073-0362f5a52417" />
 
 
 **Shortest path between 2 included locations**
+<img width="708" height="192" alt="image" src="https://github.com/user-attachments/assets/7fe5443f-e95f-4095-a9ce-5045187a81e8" />
+<img width="705" height="192" alt="image" src="https://github.com/user-attachments/assets/8372a412-72ac-420c-bc78-0351c2538c35" />
+
 
 
 **Same location**
+<img width="708" height="198" alt="image" src="https://github.com/user-attachments/assets/2b7ce534-1810-4029-b047-5af09f54f0e4" />
 
 
 **Invalid location**
+<img width="707" height="163" alt="image" src="https://github.com/user-attachments/assets/0328f738-9ab4-4010-9147-0c8742fd81a9" />
 
 
 **Disconnected graph (no path)**
+<img width="706" height="400" alt="image" src="https://github.com/user-attachments/assets/cd18437e-04e0-4cd6-bc8e-67ed8d090f7a" />
+Note: Created an example disconnected graph map to demonstrate no path (not committed).
 
 
 **Quit**
+<img width="707" height="146" alt="image" src="https://github.com/user-attachments/assets/f08e41b9-2311-456b-b763-ea7f10143d54" />
 
 
 ## 3. Project structure
