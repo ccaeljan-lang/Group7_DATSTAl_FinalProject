@@ -92,7 +92,6 @@ java -cp out main.Main
 <img width="705" height="192" alt="image" src="https://github.com/user-attachments/assets/8372a412-72ac-420c-bc78-0351c2538c35" />
 
 
-
 **Same location**
 <img width="708" height="198" alt="image" src="https://github.com/user-attachments/assets/2b7ce534-1810-4029-b047-5af09f54f0e4" />
 
