@@ -19,20 +19,6 @@ A Java console program that models a campus as a graph. Places are vertices and 
 
 Open a terminal in the **project root folder** (the folder that contains `src`). The program must be run from this folder, because the default map path is `src/resources/map.csv`.
 
-Compile:
-
-```
-javac -d out src/main/*.java
-```
-
-Run:
-
-```
-java -cp out main.Main
-```
-
-### Running in an IDE (IntelliJ IDEA)
-
 1. Open the project folder.
 2. Make sure `src` is set as the source folder.
 3. Run `main.Main`, with the working directory set to the project root.
